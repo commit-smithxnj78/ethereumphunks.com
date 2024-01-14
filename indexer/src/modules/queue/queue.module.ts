@@ -11,7 +11,7 @@ import { ProcessingService } from 'src/services/processing.service';
 import { Web3Service } from 'src/services/web3.service';
 import { SupabaseService } from 'src/services/supabase.service';
 import { CuratedService } from 'src/services/curated.service';
-import { TelegramService } from 'src/services/telegram.service';
+import { TelegramService } from 'src/modules/notifs/services/telegram.service';
 import { DataService } from 'src/services/data.service';
 import { TimeService } from 'src/utils/time.service';
 

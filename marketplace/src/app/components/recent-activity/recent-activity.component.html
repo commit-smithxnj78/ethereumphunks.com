@@ -16,7 +16,7 @@
   </div>
 
   <div class="events-items">
-    @for (event of ((events$ | async)); track event.tokenId) {
+    @for (event of events(); track (event.hashId + '-' + event.type + '-' + event.from + '-' + event.tokenId)) {
       <a
         [routerLink]="['/', 'details', event.hashId]"
         class="event-item"
@@ -35,18 +35,20 @@
           <div class="token-id">#{{ event.tokenId }}</div>
 
           <div class="label">
-            <div>{{ labels[event.type] }}</div>
+            @if (event.type) {
+              <div>{{ labels[event.type] }}</div>
+            }
 
             @if (
-              event.toAddress && (
+              event.to && (
                 event.type === 'transfer' ||
                 event.type === 'created' ||
                 event.type === 'bridgeIn'
               )
             ) {
-              <app-address [address]="event.toAddress" />
+              <app-address [address]="event.to" />
             } @else if (event.type === 'bridgeOut') {
-              <app-address [address]="event.fromAddress" />
+              <app-address [address]="event.from" />
             }
 
             @if (
@@ -68,7 +70,7 @@
         </div>
       </a>
     } @empty {
-      @for (i of [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]; track i) {
+      @for (i of [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]; track idx; let idx = $index) {
         <span class="event-item">
           <div class="image-wrapper placeholder">
             <img
